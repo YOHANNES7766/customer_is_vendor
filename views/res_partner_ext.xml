@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_ext" model="ir.ui.view">
+        <field name="name">ires.partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="is_customer"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="res_partner_property_view_form_ext" model="ir.ui.view">
+        <field name="name">res.partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="is_vendor"/>
+                 <field name="company_id"/>
+            </xpath>
+           
+
+             <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">is_contact_manager_user == False</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_type']" position="attributes">
+                <attribute name="readonly">is_contact_manager_user == False</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="attributes">
+                <attribute name="readonly">is_contact_manager_user == False</attribute>
+                <attribute name="string">TIN/Code</attribute>
+                
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="readonly">is_contact_manager_user == False</attribute>
+            </xpath>
+            <!-- Add new fields to the form -->
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="user_id" domain="[('share', '=', True)]" string="Agent"/>
+                <field name="is_contact_manager_user" invisible="1"/>
+            </xpath>
+
+
+
+        </field>
+
+    </record>
+    <record id="res_partner_property_view_search" model="ir.ui.view">
+        <field name="name">res.partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.res_partner_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='customer']" position="after">
+                <filter string="Customer" name="customer"
+                        domain="[('is_customer','=',True)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='supplier']" position="after">
+                <filter string="Vendor" name="supplier"
+                        domain="[('is_vendor','=',True)]"/>
+            </xpath>
+
+             <xpath expr="//filter[@name='group_company']" position="attributes">
+                <attribute name="context">{'group_by': 'company_id'}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
